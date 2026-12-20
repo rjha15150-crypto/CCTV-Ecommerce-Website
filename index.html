@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SKY CCTV CAMERA</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    color: #222;
+}
+
+header {
+    background: #092b50;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #061d35;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #00c8ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px;
+    background: #dceeff;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+button {
+    background: #087bd5;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #04599c;
+}
+
+.section-title {
+    text-align: center;
+    margin: 35px 0 20px;
+}
+
+.search-box {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.category-title {
+    margin: 30px 20px 10px;
+    color: #092b50;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product-card {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ccc;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.product-icon {
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    background: #eef5fc;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin: 12px 0;
+}
+
+.product-card p {
+    margin: 10px 0;
+}
+
+.cart-section,
+.checkout-section,
+.about-section,
+.contact-section {
+    background: white;
+    margin: 30px auto;
+    padding: 25px;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.cart-item button {
+    padding: 7px 12px;
+    margin: 3px;
+}
+
+.remove-btn {
+    background: #dc3545;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+label {
+    font-weight: bold;
+}
+
+.order-btn {
+    width: 100%;
+    background: #159447;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+footer {
+    background: #061d35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>SKY CCTV CAMERA</h1>
+    <p>Your Security, Our Priority</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#cart">🛒 Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <h2>Welcome to SKY CCTV CAMERA</h2>
+
+    <p>CP Plus CCTV Cameras and Security Accessories</p>
+
+    <a href="#products">
+        <button>Explore Products</button>
+    </a>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<h2 class="section-title" id="products">
+    Our Products
+</h2>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="search"
+        placeholder="Search CCTV products..."
+        onkeyup="searchProducts()">
+</div>
+
+<!-- CAMERAS -->
+
+<h2 class="category-title">📷 CP Plus CCTV Cameras</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <img src="images/camera1.jpg" alt="Dome Camera">
+        <h3>CP Plus Dome Camera</h3>
+        <p>2MP Dome Security Camera</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CP Plus Dome Camera')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/camera2.jpg" alt="Bullet Camera">
+        <h3>CP Plus Bullet Camera</h3>
+        <p>2MP Bullet Security Camera</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CP Plus Bullet Camera')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="images/camera3.jpg" alt="WiFi Camera">
+        <h3>CP Plus Wi-Fi Camera</h3>
+        <p>Wireless Security Camera</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CP Plus Wi-Fi Camera')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">📹</div>
+        <h3>CP Plus PTZ Camera</h3>
+        <p>Pan Tilt Zoom Camera</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CP Plus PTZ Camera')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">📡</div>
+        <h3>CP Plus IP Camera</h3>
+        <p>Network Security Camera</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CP Plus IP Camera')">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- RECORDING DEVICES -->
+
+<h2 class="category-title">🎥 DVR & NVR</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <div class="product-icon">📼</div>
+        <h3>CP Plus DVR</h3>
+        <p>Digital Video Recorder</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CP Plus DVR')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">💻</div>
+        <h3>CP Plus NVR</h3>
+        <p>Network Video Recorder</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CP Plus NVR')">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- MONITORS -->
+
+<h2 class="category-title">🖥️ Monitors</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <div class="product-icon">🖥️</div>
+        <h3>CCTV LED Monitor</h3>
+        <p>Security Monitoring Display</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CCTV LED Monitor')">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- STORAGE -->
+
+<h2 class="category-title">💾 Storage Devices</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <div class="product-icon">💽</div>
+        <h3>CCTV Hard Disk</h3>
+        <p>Surveillance HDD</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CCTV Hard Disk')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">💾</div>
+        <h3>SSD Storage</h3>
+        <p>Solid State Drive</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('SSD Storage')">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- CABLES -->
+
+<h2 class="category-title">🔌 Cables & Wires</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <div class="product-icon">🧵</div>
+        <h3>CCTV Cable</h3>
+        <p>Security Camera Wire</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CCTV Cable')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🔗</div>
+        <h3>HDMI Cable</h3>
+        <p>Display Connection Cable</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('HDMI Cable')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🌐</div>
+        <h3>LAN Cable</h3>
+        <p>Network Cable</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('LAN Cable')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🔌</div>
+        <h3>Power Cable</h3>
+        <p>Power Connection Wire</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('Power Cable')">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- POWER SUPPLY -->
+
+<h2 class="category-title">⚡ Power Supply</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <div class="product-icon">🔋</div>
+        <h3>SMPS Power Supply</h3>
+        <p>CCTV Power Supply Unit</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('SMPS Power Supply')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🔌</div>
+        <h3>Camera Power Adapter</h3>
+        <p>Camera Power Adapter</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('Camera Power Adapter')">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- ACCESSORIES -->
+
+<h2 class="category-title">🔧 CCTV Accessories</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <div class="product-icon">🔩</div>
+        <h3>BNC Connector</h3>
+        <p>Camera Video Connector</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('BNC Connector')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🔗</div>
+        <h3>DC Connector</h3>
+        <p>Power Connector</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('DC Connector')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🔧</div>
+        <h3>Video Balun</h3>
+        <p>Video Signal Connector</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('Video Balun')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">📦</div>
+        <h3>Junction Box</h3>
+        <p>Camera Installation Box</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('Junction Box')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🛠️</div>
+        <h3>Camera Stand</h3>
+        <p>Camera Mounting Stand</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('Camera Stand')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🗄️</div>
+        <h3>CCTV Rack</h3>
+        <p>Security Equipment Rack</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('CCTV Rack')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-icon">🌐</div>
+        <h3>PoE Switch</h3>
+        <p>Network Power Switch</p>
+        <p><b>Contact for Price</b></p>
+        <button onclick="addToCart('PoE Switch')">Add to Cart</button>
+    </div>
+
+</div>
+
+<!-- SHOPPING CART -->
+
+<section class="cart-section" id="cart">
+
+    <h2>🛒 My Shopping Cart</h2>
+
+    <div id="cart-items">
+        Your cart is empty.
+    </div>
+
+    <h3 id="cart-total">Total Items: 0</h3>
+
+</section>
+
+<!-- CUSTOMER DETAILS -->
+
+<section class="checkout-section" id="checkout">
+
+    <h2>Customer Details</h2>
+
+    <form id="order-form">
+
+        <label>Customer Name</label>
+        <input type="text" id="customer-name"
+        placeholder="Enter your name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="customer-phone"
+        placeholder="Enter mobile number"
+        pattern="[0-9]{10}" required>
+
+        <label>Address</label>
+        <textarea id="customer-address"
+        placeholder="Enter full address" required></textarea>
+
+        <label>Order Type</label>
+
+        <select id="order-type">
+            <option>Home Delivery</option>
+            <option>Shop Pickup</option>
+        </select>
+
+        <label>Payment Method</label>
+
+        <select id="payment-method">
+            <option>Cash on Delivery</option>
+            <option>Online Payment - Link Required</option>
+        </select>
+
+        <button type="submit" class="order-btn">
+            Place Order on WhatsApp
+        </button>
+
+    </form>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about-section" id="about">
+
+    <h2>About SKY CCTV CAMERA</h2>
+
+    <p>
+        SKY CCTV CAMERA provides CP Plus CCTV cameras,
+        recording devices and security accessories.
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Business: SKY CCTV CAMERA</p>
+
+    <p>For product prices and availability, contact our shop.</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>SKY CCTV CAMERA</h3>
+
+    <p>Your Security, Our Priority</p>
+
+    <p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("skyCart")) || [];
+
+function saveCart() {
+
+    localStorage.setItem("skyCart", JSON.stringify(cart));
+
+}
+
+function addToCart(productName) {
+
+    let existing = cart.find(item => item.name === productName);
+
+    if(existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            name: productName,
+            quantity: 1
+        });
+
+    }
+
+    saveCart();
+    showCart();
+
+    alert(productName + " added to cart!");
+
+}
+
+function showCart() {
+
+    let cartItems = document.getElementById("cart-items");
+
+    let totalItems = 0;
+
+    cartItems.innerHTML = "";
+
+    if(cart.length === 0) {
+
+        cartItems.innerHTML = "Your cart is empty.";
+
+    }
+
+    cart.forEach((item, index) => {
+
+        totalItems += item.quantity;
+
+        cartItems.innerHTML += `
+
+            <div class="cart-item">
+
+                <div>
+                    <b>${item.name}</b>
+                </div>
+
+                <div>
+
+                    <button onclick="changeQuantity(${index}, -1)">-</button>
+
+                    ${item.quantity}
+
+                    <button onclick="changeQuantity(${index}, 1)">+</button>
+
+                    <button class="remove-btn"
+                    onclick="removeItem(${index})">
+                    Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById("cart-total").innerText =
+        "Total Items: " + totalItems;
+
+    document.getElementById("cart-count").innerText =
+        totalItems;
+
+}
+
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+    if(cart[index].quantity <= 0) {
+
+        cart.splice(index, 1);
+
+    }
+
+    saveCart();
+    showCart();
+
+}
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+    showCart();
+
+}
+
+// PRODUCT SEARCH
+
+function searchProducts() {
+
+    let input = document.getElementById("search").value.toLowerCase();
+
+    let products = document.querySelectorAll(".product-card");
+
+    products.forEach(product => {
+
+        let text = product.innerText.toLowerCase();
+
+        if(text.includes(input)) {
+
+            product.style.display = "block";
+
+        } else {
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+}
+
+// WHATSAPP ORDER
+
+document.getElementById("order-form")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if(cart.length === 0) {
+
+        alert("Please add products to cart first!");
+
+        return;
+
+    }
+
+    let name = document.getElementById("customer-name").value;
+
+    let phone = document.getElementById("customer-phone").value;
+
+    let address = document.getElementById("customer-address").value;
+
+    let orderType = document.getElementById("order-type").value;
+
+    let payment = document.getElementById("payment-method").value;
+
+    let message = "NEW ORDER - SKY CCTV CAMERA\n\n";
+
+    message += "Name: " + name + "\n";
+
+    message += "Mobile: " + phone + "\n";
+
+    message += "Address: " + address + "\n";
+
+    message += "Order Type: " + orderType + "\n";
+
+    message += "Payment: " + payment + "\n\n";
+
+    message += "PRODUCTS:\n";
+
+    cart.forEach(item => {
+
+        message += item.name +
+        " - Quantity: " + item.quantity + "\n";
+
+    });
+
+    message += "\nPrice and availability to be confirmed by shop.";
+
+    // Replace with business WhatsApp number
+
+    let businessNumber = "91XXXXXXXXXX";
+
+    let whatsappURL =
+        "https://wa.me/" + businessNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+// LOAD CART
+
+showCart();
+
+</script>
+
+</body>
+</html>
